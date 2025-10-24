@@ -1,4 +1,4 @@
-use dust::{Parser, tokenize};
+use dust::{Parser, SymbolTable, semantic, tokenize};
 use std::{env, io::Write, process};
 
 fn main() {
@@ -38,6 +38,10 @@ fn main() {
     fn run(source: &str) {
         let tokens = tokenize(source).collect::<Result<Vec<_>, _>>().unwrap();
         let ast = Parser::new(tokens).parse().unwrap();
-        println!("{ast:#?}");
+        let mut symbol_table = SymbolTable::new();
+        if let Err(errors) = semantic(&ast, &mut symbol_table) {
+            errors.iter().for_each(|err| println!("{err}"));
+        }
+        println!("{symbol_table:#?}");
     }
 }
