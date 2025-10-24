@@ -1,4 +1,4 @@
-use dust::tokenize;
+use dust::{Parser, tokenize};
 use std::{env, io::Write, process};
 
 fn main() {
@@ -37,6 +37,7 @@ fn main() {
 
     fn run(source: &str) {
         let tokens = tokenize(source).collect::<Result<Vec<_>, _>>().unwrap();
-        println!("{tokens:#?}");
+        let ast = Parser::new(tokens).parse().unwrap();
+        println!("{ast:#?}");
     }
 }

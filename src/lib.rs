@@ -1,7 +1,10 @@
+mod ast;
 mod cursor;
+mod parser;
 mod token;
 
 use cursor::Cursor;
+pub use parser::Parser;
 pub use token::{Token, TokenKind};
 
 use crate::cursor::LexerError;
