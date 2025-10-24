@@ -1,0 +1,7 @@
+fn main() {
+  let a: int = 27;
+  let b: int = 13;
+
+  if a >= b {
+  }
+}
