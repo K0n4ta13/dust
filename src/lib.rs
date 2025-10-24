@@ -3,11 +3,13 @@ mod cursor;
 mod parser;
 mod semantic;
 mod token;
+mod ui;
 
 use cursor::Cursor;
 pub use parser::Parser;
 pub use semantic::{SymbolTable, semantic};
 pub use token::{Token, TokenKind};
+pub use ui::Ui;
 
 use crate::cursor::LexerError;
 
